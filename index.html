@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lap Tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Lap&nbsp;Tracker</h1>
+  <button id="btn-home" class="ghost" hidden>Back to setup</button>
+</header>
+
+<!-- ───────────────────────── SETUP ───────────────────────── -->
+<main id="screen-setup" class="screen">
+  <section class="card">
+    <h2>New session</h2>
+    <div class="row">
+      <label class="field">
+        <span>Participants</span>
+        <input id="in-count" type="number" min="1" max="20" step="1" value="4">
+      </label>
+      <label class="field">
+        <span>Goal laps</span>
+        <input id="in-goal" type="number" min="1" max="999" step="1" value="10">
+      </label>
+    </div>
+    <h3>Names</h3>
+    <div id="name-list" class="name-list"></div>
+    <p id="setup-error" class="error" hidden></p>
+    <button id="btn-start-session" class="primary big">Start session</button>
+  </section>
+
+  <section class="card">
+    <h2>Saved results</h2>
+    <div id="saved-list" class="saved-list"></div>
+  </section>
+</main>
+
+<!-- ───────────────────────── RACE ───────────────────────── -->
+<main id="screen-race" class="screen" hidden>
+  <section class="clock-bar">
+    <div id="clock" class="clock">00:00.0</div>
+    <div class="clock-meta">
+      <span id="race-progress">0 / 0 laps</span>
+      <span id="race-state" class="pill">Ready</span>
+    </div>
+    <div class="controls">
+      <button id="btn-toggle" class="primary">Start</button>
+      <button id="btn-finish" class="ghost">Finish now</button>
+      <button id="btn-abort" class="ghost danger">Discard</button>
+    </div>
+  </section>
+  <p class="hint">Tap a participant to add a lap. Keys <kbd>1</kbd>–<kbd>9</kbd> add laps, <kbd>Space</kbd> starts/pauses. Each lap is followed by a 3&nbsp;second cooldown.</p>
+  <section id="participant-grid" class="grid"></section>
+</main>
+
+<!-- ─────────────────────── RESULTS ─────────────────────── -->
+<main id="screen-results" class="screen" hidden>
+  <section class="card">
+    <div class="results-head">
+      <div>
+        <h2 id="results-title">Results</h2>
+        <p id="results-sub" class="muted"></p>
+      </div>
+      <div id="results-actions" class="results-actions">
+        <input id="in-save-name" type="text" placeholder="Session name" maxlength="60">
+        <button id="btn-save" class="primary">Save result</button>
+        <button id="btn-csv" class="ghost">Export CSV</button>
+      </div>
+    </div>
+    <p id="save-msg" class="ok" hidden></p>
+    <div id="standings"></div>
+  </section>
+  <section id="lap-tables"></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
