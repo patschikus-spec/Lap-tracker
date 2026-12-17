@@ -1,0 +1,8 @@
+{
+  "appId": "de.abi2027.planer",
+  "appName": "Abi 2027",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#1f3a5f"
+  }
+}

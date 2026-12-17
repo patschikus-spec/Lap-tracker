@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#1f3a5f"/>
+  <path d="M256 120 96 196l160 76 160-76z" fill="#e8a33d"/>
+  <path d="M160 238v62c0 30 43 54 96 54s96-24 96-54v-62l-96 46z" fill="#ffffff"/>
+  <path d="M396 206v86" stroke="#e8a33d" stroke-width="12" stroke-linecap="round"/>
+  <text x="256" y="430" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" fill="#ffffff" text-anchor="middle">2027</text>
+</svg>

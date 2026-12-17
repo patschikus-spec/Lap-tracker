@@ -1,0 +1,77 @@
+name: Abi-App Android-APK
+
+on:
+  push:
+    paths:
+      - 'abi-app/**'
+      - '.github/workflows/abi-app-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: abi-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Abhängigkeiten installieren
+        run: npm install --no-audit --no-fund
+
+      - name: Android-Projekt erzeugen
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#1f3a5f' --splashBackgroundColor '#1f3a5f'
+          npx cap sync android
+
+      - name: Signaturschlüssel einrichten (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.ABI_APP_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+            echo "Eigener Schlüssel aus dem Secret wird verwendet – Updates lassen sich direkt drüberinstallieren."
+          else
+            echo "::warning::Kein Secret ABI_APP_KEYSTORE_BASE64 gesetzt. Jede APK wird mit einem neuen Schlüssel signiert; vor einem Update muss die alte App deinstalliert werden (vorher Sicherung exportieren!)."
+          fi
+
+      - name: APK bauen
+        working-directory: abi-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/Abi-2027.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Abi-2027-apk
+          path: Abi-2027.apk
+
+      - name: Als Release veröffentlichen (direkter Download aufs Handy)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: abi-app-latest
+          name: Abi 2027 App (aktuelle Version)
+          prerelease: true
+          make_latest: false
+          files: Abi-2027.apk
+          body: |
+            Aktuelle Android-Version der Abi-2027-App.
+            Auf dem Handy: Abi-2027.apk herunterladen, öffnen und die Installation aus unbekannten Quellen erlauben.
+            Stand: ${{ github.sha }}
